@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Early Retirement Readiness Assessment</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+
+    <!-- ========== START SCREEN ========== -->
+    <section id="start" class="screen active" aria-labelledby="start-title">
+      <div class="card">
+        <span class="eyebrow">5 questions · ~2 minutes</span>
+        <h1 id="start-title">Early Retirement Readiness Assessment</h1>
+        <p class="lead">
+          Discover how ready you really are to step away from your career — not just financially,
+          but physically, emotionally, and mentally. Your results are 100% personalized to your answers.
+        </p>
+
+        <ul class="dimension-list">
+          <li><strong>Physical Health</strong> — energy and health for an active retirement</li>
+          <li><strong>Financial Readiness</strong> — security to sustain early retirement</li>
+          <li><strong>Emotional Readiness</strong> — leaving your career and embracing what's next</li>
+          <li><strong>Mindset &amp; Purpose</strong> — clarity on how you'll spend your time</li>
+          <li><strong>Lifestyle Adaptability</strong> — flexibility with income and routine changes</li>
+        </ul>
+
+        <button id="begin-btn" class="btn btn-primary btn-lg">Begin Assessment</button>
+      </div>
+    </section>
+
+    <!-- ========== QUIZ SCREEN ========== -->
+    <section id="quiz" class="screen" aria-labelledby="quiz-title">
+      <div class="card">
+        <div class="progress">
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <span id="progress-label" class="progress-label">Question 1 of 5</span>
+        </div>
+
+        <span id="quiz-dimension" class="eyebrow"></span>
+        <h2 id="quiz-title" class="quiz-question"></h2>
+
+        <div id="quiz-options" class="options" role="radiogroup" aria-labelledby="quiz-title"></div>
+
+        <div class="actions">
+          <button id="back-btn" class="btn btn-ghost">Back</button>
+          <button id="next-btn" class="btn btn-primary" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RESULTS SCREEN ========== -->
+    <section id="results" class="screen" aria-labelledby="results-title">
+      <div class="card">
+        <span class="eyebrow">Your Personalized Results</span>
+        <h2 id="results-title">Early Retirement Readiness</h2>
+
+        <div class="score-hero">
+          <div id="score-circle" class="score-circle">
+            <span id="score-value">0</span><span class="score-suffix">/100</span>
+          </div>
+          <div class="score-text">
+            <span id="score-band" class="score-band">Building</span>
+            <p id="score-verdict" class="score-verdict"></p>
+          </div>
+        </div>
+
+        <div class="callouts">
+          <div class="callout callout-strength">
+            <span class="callout-label">Your standout strength</span>
+            <span id="strength-dimension" class="callout-dimension"></span>
+          </div>
+          <div class="callout callout-gap">
+            <span class="callout-label">Your biggest opportunity</span>
+            <span id="gap-dimension" class="callout-dimension"></span>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Dimension breakdown</h3>
+        <div id="dimension-cards" class="dimension-cards"></div>
+
+        <div class="actions actions-center">
+          <button id="retake-btn" class="btn btn-primary">Retake Assessment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SOCIAL FOOTER ========== -->
+    <footer class="social-footer">
+      <p class="social-label">Connect with the creator</p>
+      <div class="social-links">
+        <!-- TODO: replace href="#" with your LinkedIn URL -->
+        <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.5 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.48 3.04 5.48 7v8.44h-4.56v-7.48c0-1.78-.03-4.07-2.48-4.07-2.48 0-2.86 1.94-2.86 3.95V22H7.72V8z"/></svg>
+        </a>
+        <!-- TODO: replace href="#" with your Twitter/X URL -->
+        <a href="#" class="social-link" aria-label="Twitter / X" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <!-- TODO: replace href="#" with your Instagram URL -->
+        <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.86 5.86 0 0 0 1.38 2.13 5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+        </a>
+        <!-- TODO: replace href="#" with your YouTube URL -->
+        <a href="#" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+        </a>
+        <!-- TODO: replace href="#" with your website URL -->
+        <a href="#" class="social-link" aria-label="Website" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm8.94 7h-3.36a15.6 15.6 0 0 0-1.27-3.27A9.05 9.05 0 0 1 20.94 7zM12 2.04c.83 1.2 1.5 2.6 1.97 4.96h-3.94C10.5 4.64 11.17 3.24 12 2.04zM2.2 14a9.07 9.07 0 0 1 0-4h3.84a23 23 0 0 0 0 4H2.2zm.86 2h3.36c.31 1.18.74 2.3 1.27 3.27A9.05 9.05 0 0 1 3.06 16zm3.36-9H3.06a9.05 9.05 0 0 1 4.63-3.27A15.6 15.6 0 0 0 6.42 7zM11 22a9.07 9.07 0 0 1-1.97-4h3.94c-.47 2.36-1.14 3.76-1.97 4zm2.97-6h-3.94a20.92 20.92 0 0 1 0-4h3.94a20.92 20.92 0 0 1 0 4zM12 21.96c-.83-1.2-1.5-2.6-1.97-4.96h3.94c-.47 2.36-1.14 3.76-1.97 4.96zm4.31-2.69c.53-.97.96-2.09 1.27-3.27h3.36a9.05 9.05 0 0 1-4.63 3.27zM17.96 14a23 23 0 0 0 0-4h3.84a9.07 9.07 0 0 1 0 4h-3.84z"/></svg>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
