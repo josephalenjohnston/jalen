@@ -98,6 +98,34 @@ h2 {
 }
 
 /* ---------- Start screen ---------- */
+.hero-photo {
+  /* Bleed to the edges of the .card (which has 36px padding) and round only the top corners. */
+  margin: -36px -36px 28px;
+  overflow: hidden;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+  position: relative;
+  /* Subtle gradient fade at the bottom of the photo so it blends into the white card. */
+  background: var(--brand-soft);
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  /* Bias the crop upward — keeps faces in the visible area when going from 4:3 to 16:9. */
+  object-position: center 32%;
+}
+.hero-photo::after {
+  /* Soft white fade at the very bottom so the photo feels like part of the card. */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.55));
+  pointer-events: none;
+}
+
 .dimension-list {
   list-style: none;
   padding: 0;
@@ -126,10 +154,11 @@ h2 {
 .btn-lg { padding: 14px 28px; font-size: 16px; }
 
 .btn-primary {
-  background: var(--brand);
+  /* Orange CTA — vivid pumpkin/autumn tone, passes WCAG AA on white. */
+  background: #e0651d;
   color: #fff;
 }
-.btn-primary:hover { background: var(--brand-dark); }
+.btn-primary:hover { background: #b85016; }
 .btn-primary:disabled {
   background: var(--ink-mute);
   cursor: not-allowed;
@@ -412,6 +441,8 @@ h2 {
 @media (max-width: 560px) {
   .container { padding: 20px 14px 32px; }
   .card { padding: 24px 20px; }
+  /* Match the smaller card padding so the photo still bleeds edge-to-edge. */
+  .hero-photo { margin: -24px -20px 20px; }
   h1 { font-size: 26px; }
   h2 { font-size: 20px; }
   .quiz-question { font-size: 19px; }
