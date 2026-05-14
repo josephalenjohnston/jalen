@@ -26,10 +26,10 @@ Double-click `index.html` (or right-click → Open with → your preferred brows
 
 ### Swap the social links
 
-Open `index.html` and find the `<footer class="social-footer">` block near the bottom. There are five `<a href="#">` tags, each preceded by a `<!-- TODO: replace href="#" with your ... URL -->` comment. Replace each `#` with your actual URL:
+Open `index.html` and find the `<footer class="social-footer">` block near the bottom. It currently links to the four Tyke & Tina Adventures channels — Substack, YouTube, Instagram, and Facebook. To change a destination, just update the `href` on the relevant `<a>` tag:
 
 ```html
-<a href="https://linkedin.com/in/yourhandle" class="social-link" ...>
+<a href="https://www.youtube.com/@TykeandTinaAdventures" class="social-link" ...>
 ```
 
 To remove a platform, delete its entire `<a>` element. To add another (TikTok, Threads, etc.), copy one of the existing `<a>` blocks and swap the `<svg>` for the new platform's icon.
